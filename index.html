@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARA 3182 · Snippet Organizer by Language</title>
+<meta name="description" content="Save code snippets with language, tags and search.">
+<style>:root{--bg:#10182e;--a1:#93c5fd;--a2:#4ade80;--ink:#eff6ff;--paper:#1c2a4a}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--a2)}header{padding:2rem 1rem 1rem;text-align:center;background:radial-gradient(60rem 20rem at 50% -5rem,var(--paper),transparent)}
+.icon{font-size:3rem}.kicker{letter-spacing:.18em;text-transform:uppercase;color:var(--a1);font-weight:700;font-size:.8rem}
+h1{margin:.2rem 0;font-size:clamp(1.6rem,5vw,2.6rem);overflow-wrap:break-word}.tag{color:var(--a1);font-weight:600}
+main{max-width:62rem;margin:0 auto;padding:1rem;display:grid;gap:1rem}
+section{background:var(--paper);border:1px solid color-mix(in srgb,var(--a1) 35%,transparent);border-radius:1rem;padding:1rem 1.2rem;min-width:0}
+button{background:var(--a1);color:#111;border:0;border-radius:.6rem;padding:.5rem .9rem;font-weight:700;cursor:pointer;margin:.2rem}
+button:hover{filter:brightness(1.1)}button.ghost{background:transparent;color:var(--a1);border:1px solid var(--a1)}
+input,textarea,select{width:100%;padding:.55rem;border-radius:.5rem;border:1px solid var(--a2);background:var(--bg);color:var(--ink);margin:.3rem 0}
+label{display:block;margin:.4rem 0}input[type=range],input[type=number],input[type=checkbox],input[type=radio],input[type=color]{width:auto}
+.langbar{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap}.langbar button[aria-pressed=true]{outline:3px solid var(--a2)}
+.big{font-size:1.35rem;font-weight:700}.mono{font-family:ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+.bar{display:block;height:1rem;background:var(--bg);border-radius:1rem;overflow:hidden;flex:1}.bar>span{display:block;height:100%;background:var(--a1)}
+.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}.row>*{min-width:0}
+.grid2{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr))}
+.card{border:1px solid color-mix(in srgb,var(--a2) 45%,transparent);border-radius:.8rem;padding:.7rem .9rem;margin:.5rem 0}
+.chip{display:inline-block;border:1px solid var(--a1);color:var(--a1);border-radius:2rem;padding:.05rem .6rem;margin:.15rem;font-size:.85rem}
+.ok{color:#4ade80}.warn{color:#fbbf24}.err{color:#f87171}
+ul.clean{list-style:none;padding:0}ul.clean li{padding:.35rem 0;border-top:1px dashed color-mix(in srgb,var(--a1) 40%,transparent)}
+table{border-collapse:collapse;max-width:100%}td,th{padding:.3rem .6rem;border:1px solid var(--a2);overflow-wrap:anywhere}
+.diff-add{background:rgba(74,222,128,.18)}.diff-del{background:rgba(248,113,113,.18)}
+footer{text-align:center;padding:1.5rem 1rem;opacity:.9}
+body[data-layout=scroll] main{max-width:44rem}body[data-layout=dashboard] main{grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr))}
+body[data-layout=casefile] section{border-left:.5rem solid var(--a1);border-radius:.3rem}
+body[data-layout=timeline] section{border-radius:0 1.5rem 0 1.5rem}
+body[data-layout=steps] section{border-top:.5rem solid var(--a2)}
+</style>
+</head>
+<body data-layout="timeline">
+<header>
+<div class="icon" aria-hidden="true">✂️ 💻</div>
+<p class="kicker">ARA 3182 · 31xx · <span id="groupName"></span></p>
+<h1 id="agentName"></h1>
+<p class="tag" id="tagline"></p>
+<nav class="langbar" aria-label="Language">
+<button data-lang="en">English</button><button data-lang="pt">Português</button><button data-lang="es">Español</button>
+</nav>
+</header>
+<main>
+<section aria-labelledby="toolTitle"><h2 id="toolTitle"></h2><p id="toolDesc"></p><div id="tool" data-tool="ara3182"></div></section>
+<section aria-labelledby="tipsTitle"><h2 id="tipsTitle"></h2><ul class="clean" id="tips"></ul></section>
+<section aria-labelledby="notesTitle"><h2 id="notesTitle"></h2><textarea id="notes" rows="4"></textarea><p id="saved" aria-live="polite"></p></section>
+</main>
+<footer><p id="privacy"></p><p><a id="hubLink" href="https://github.com/allyxzs/ara3199"></a></p></footer>
+<script id="agent-data" type="application/json">{"repo": "ara3182", "num": 3182, "ui": {"en": {"tool": "Tool", "tips": "Field tips", "notes": "My notes", "notesPh": "Write notes — saved only in this browser…", "saved": "Saved locally", "language": "Language", "privacy": "Local-first: your data, notes and language preference live only in this browser (localStorage). No account, no tracking, nothing is sent anywhere.", "hub": "Family hub"}, "pt": {"tool": "Ferramenta", "tips": "Dicas de campo", "notes": "Minhas notas", "notesPh": "Escreva notas — salvas só neste navegador…", "saved": "Salvo localmente", "language": "Idioma", "privacy": "Local-first: seus dados, notas e preferência de idioma vivem só neste navegador (localStorage). Sem conta, sem rastreamento, nada é enviado a lugar algum.", "hub": "Hub da família"}, "es": {"tool": "Herramienta", "tips": "Consejos de campo", "notes": "Mis notas", "notesPh": "Escribe notas — guardadas solo en este navegador…", "saved": "Guardado localmente", "language": "Idioma", "privacy": "Local-first: tus datos, notas y preferencia de idioma viven solo en este navegador (localStorage). Sin cuenta, sin rastreo, nada se envía a ningún sitio.", "hub": "Centro de la familia"}}, "name": {"en": "Snippet Organizer by Language", "pt": "Organizador de Snippets por Linguagem", "es": "Organizador de Fragmentos por Lenguaje"}, "tagline": {"en": "Save code snippets with language, tags and search.", "pt": "Salve trechos de código com linguagem, etiquetas e busca.", "es": "Guarda fragmentos de código con lenguaje, etiquetas y buscador."}, "group": {"en": "Code", "pt": "Código", "es": "Código"}, "tips": {"en": ["A README that shows how to run beats a long one.", "Small commits with clear messages age well.", "Write reproduction steps while the bug is fresh."], "pt": ["Um README que mostra como rodar vence um README longo.", "Commits pequenos com mensagens claras envelhecem bem.", "Escreva os passos de reprodução com o bug fresco."], "es": ["Un README que muestra cómo ejecutar vence a uno largo.", "Los commits pequeños con mensajes claros envejecen bien.", "Escribe los pasos de reproducción con el bug fresco."]}, "toolTitle": {"en": "Snippet organizer by language", "pt": "Organizador de snippets por linguagem", "es": "Organizador de snippets por lenguaje"}, "toolDesc": {"en": "Save code snippets with language and tags, then search, filter and copy them.", "pt": "Guarde snippets de código com linguagem e etiquetas, depois busque, filtre e copie.", "es": "Guarda snippets de código con lenguaje y etiquetas, luego busca, filtra y copia."}, "toolJs": "\nconst STR={en:{title:\"Snippet title\",titlePh:\"e.g. Debounce function\",language:\"Language\",tags:\"Tags (comma separated)\",tagsPh:\"utils, async\",code:\"Code\",codePh:\"Paste your code here…\",add:\"Add snippet\",search:\"Search title, tags or code\",searchPh:\"Type to search…\",filterLang:\"Filter by language\",filterTag:\"Filter by tag\",all:\"All\",copy:\"Copy code\",del:\"Delete\",copied:\"Copied!\",empty:\"No snippets yet. Add your first one above.\",noMatch:\"No snippet matches the current search/filters.\",count:\"snippet(s)\",need:\"Give the snippet a title and some code first.\",hint:\"Snippets stay only in this browser (localStorage). Do not store secrets, tokens or passwords in snippets.\"},pt:{title:\"Título do snippet\",titlePh:\"ex.: Função debounce\",language:\"Linguagem\",tags:\"Etiquetas (separadas por vírgula)\",tagsPh:\"utils, async\",code:\"Código\",codePh:\"Cole seu código aqui…\",add:\"Adicionar snippet\",search:\"Buscar por título, etiquetas ou código\",searchPh:\"Digite para buscar…\",filterLang:\"Filtrar por linguagem\",filterTag:\"Filtrar por etiqueta\",all:\"Todas\",copy:\"Copiar código\",del:\"Excluir\",copied:\"Copiado!\",empty:\"Nenhum snippet ainda. Adicione o primeiro acima.\",noMatch:\"Nenhum snippet corresponde à busca/filtros atuais.\",count:\"snippet(s)\",need:\"Dê um título e algum código ao snippet primeiro.\",hint:\"Os snippets ficam só neste navegador (localStorage). Não guarde segredos, tokens ou senhas em snippets.\"},es:{title:\"Título del snippet\",titlePh:\"ej.: Función debounce\",language:\"Lenguaje\",tags:\"Etiquetas (separadas por coma)\",tagsPh:\"utils, async\",code:\"Código\",codePh:\"Pega tu código aquí…\",add:\"Agregar snippet\",search:\"Buscar por título, etiquetas o código\",searchPh:\"Escribe para buscar…\",filterLang:\"Filtrar por lenguaje\",filterTag:\"Filtrar por etiqueta\",all:\"Todos\",copy:\"Copiar código\",del:\"Eliminar\",copied:\"¡Copiado!\",empty:\"Aún no hay snippets. Agrega el primero arriba.\",noMatch:\"Ningún snippet coincide con la búsqueda/filtros actuales.\",count:\"snippet(s)\",need:\"Dale un título y algo de código al snippet primero.\",hint:\"Los snippets quedan solo en este navegador (localStorage). No guardes secretos, tokens ni contraseñas en snippets.\"}};\nconst s=STR[lang]||STR.en;\nconst esc=x=>String(x).replace(/[&<>\"']/g,c=>({\"&\":\"&amp;\",\"<\":\"&lt;\",\">\":\"&gt;\",'\"':\"&quot;\",\"'\":\"&#39;\"}[c]));\nconst LANGS=[\"JavaScript\",\"TypeScript\",\"Python\",\"HTML\",\"CSS\",\"SQL\",\"Bash\",\"Java\",\"C\",\"C++\",\"C#\",\"Go\",\"Rust\",\"PHP\",\"Ruby\",\"Swift\",\"Kotlin\",\"JSON\",\"Markdown\",\"Other\"];\nlet items=[];\ntry{items=JSON.parse(localStorage.getItem(NS+\"items\")||\"[]\");if(!Array.isArray(items))items=[];}catch(e){items=[];}\nconst save=()=>{try{localStorage.setItem(NS+\"items\",JSON.stringify(items));}catch(e){}};\nel.innerHTML='<div class=\"card\"><div class=\"grid2\"><div><label>'+esc(s.title)+'<input id=\"ti\" type=\"text\" placeholder=\"'+esc(s.titlePh)+'\"><\/label><\/div>'\n+'<div><label>'+esc(s.language)+'<select id=\"la\">'+LANGS.map(l=>'<option>'+esc(l)+'<\/option>').join(\"\")+'<\/select><\/label><\/div><\/div>'\n+'<label>'+esc(s.tags)+'<input id=\"tg\" type=\"text\" placeholder=\"'+esc(s.tagsPh)+'\"><\/label>'\n+'<label>'+esc(s.code)+'<textarea id=\"co\" rows=\"6\" class=\"mono\" placeholder=\"'+esc(s.codePh)+'\"><\/textarea><\/label>'\n+'<div class=\"row\"><button type=\"button\" id=\"add\">'+esc(s.add)+'<\/button><span id=\"msg\" class=\"warn\"><\/span><\/div><\/div>'\n+'<div class=\"grid2\"><div><label>'+esc(s.search)+'<input id=\"q\" type=\"search\" placeholder=\"'+esc(s.searchPh)+'\"><\/label><\/div>'\n+'<div><label>'+esc(s.filterLang)+'<select id=\"fl\"><option value=\"\">'+esc(s.all)+'<\/option><\/select><\/label><\/div><\/div>'\n+'<label>'+esc(s.filterTag)+'<input id=\"ft\" type=\"text\" placeholder=\"'+esc(s.tagsPh)+'\"><\/label>'\n+'<p id=\"count\"><\/p><div id=\"list\"><\/div><p class=\"warn\">'+esc(s.hint)+'<\/p>';\nconst q=id=>el.querySelector(\"#\"+id);\nfunction refreshLangs(){\n const cur=q(\"fl\").value;\n const langs=[...new Set(items.map(i=>i.lang))].sort();\n q(\"fl\").innerHTML='<option value=\"\">'+esc(s.all)+'<\/option>'+langs.map(l=>'<option'+(l===cur?\" selected\":\"\")+'>'+esc(l)+'<\/option>').join(\"\");\n}\nfunction render(){\n refreshLangs();\n const query=q(\"q\").value.trim().toLowerCase(),fl=q(\"fl\").value,ft=q(\"ft\").value.trim().toLowerCase();\n const shown=items.filter(i=>{\n  if(fl&&i.lang!==fl)return false;\n  if(ft&&!i.tags.some(t=>t.toLowerCase().includes(ft)))return false;\n  if(query&&!(i.title+\" \"+i.lang+\" \"+i.tags.join(\" \")+\" \"+i.code).toLowerCase().includes(query))return false;\n  return true;\n });\n q(\"count\").textContent=shown.length+\" / \"+items.length+\" \"+s.count;\n if(!items.length){q(\"list\").innerHTML='<p>'+esc(s.empty)+'<\/p>';return;}\n if(!shown.length){q(\"list\").innerHTML='<p>'+esc(s.noMatch)+'<\/p>';return;}\n q(\"list\").innerHTML=shown.map(i=>'<div class=\"card\"><div class=\"row\"><strong>'+esc(i.title)+'<\/strong><span class=\"chip\">'+esc(i.lang)+'<\/span>'\n  +i.tags.map(t=>'<span class=\"chip\">#'+esc(t)+'<\/span>').join(\"\")\n  +'<\/div><pre class=\"mono\" style=\"white-space:pre-wrap;overflow:auto\">'+esc(i.code)+'<\/pre>'\n  +'<div class=\"row\"><button type=\"button\" data-copy=\"'+i.id+'\">'+esc(s.copy)+'<\/button>'\n  +'<button type=\"button\" class=\"ghost\" data-del=\"'+i.id+'\">'+esc(s.del)+'<\/button><span class=\"ok\" data-msg=\"'+i.id+'\"><\/span><\/div><\/div>').join(\"\");\n q(\"list\").querySelectorAll(\"[data-copy]\").forEach(b=>b.addEventListener(\"click\",async()=>{\n  const it=items.find(i=>String(i.id)===b.dataset.copy);if(!it)return;\n  try{await navigator.clipboard.writeText(it.code);}catch(e){}\n  const m=q(\"list\").querySelector('[data-msg=\"'+b.dataset.copy+'\"]');if(m){m.textContent=s.copied;setTimeout(()=>m.textContent=\"\",2000);}\n }));\n q(\"list\").querySelectorAll(\"[data-del]\").forEach(b=>b.addEventListener(\"click\",()=>{\n  items=items.filter(i=>String(i.id)!==b.dataset.del);save();render();\n }));\n}\nq(\"add\").addEventListener(\"click\",()=>{\n const title=q(\"ti\").value.trim(),code=q(\"co\").value;\n if(!title||!code.trim()){q(\"msg\").textContent=s.need;return;}\n q(\"msg\").textContent=\"\";\n items.unshift({id:Date.now(),title:title,lang:q(\"la\").value,\n  tags:q(\"tg\").value.split(\",\").map(t=>t.trim()).filter(Boolean),code:code});\n q(\"ti\").value=\"\";q(\"tg\").value=\"\";q(\"co\").value=\"\";save();render();\n});\n[\"q\",\"fl\",\"ft\"].forEach(id=>q(id).addEventListener(\"input\",render));\nrender();\n"}</script>
+<script>
+const DATA=JSON.parse(document.getElementById("agent-data").textContent);
+const NS=DATA.repo+":";
+let lang=localStorage.getItem(NS+"lang")||"en"; if(!DATA.ui[lang])lang="en";
+const $=s=>document.querySelector(s);
+function render(){
+ const t=DATA.ui[lang];document.documentElement.lang={en:"en",pt:"pt-BR",es:"es"}[lang];
+ document.title=`ARA ${DATA.num} · ${DATA.name[lang]}`;
+ $("#agentName").textContent=DATA.name[lang];
+ $("#groupName").textContent=DATA.group[lang];
+ $("#tagline").textContent=DATA.tagline[lang];
+ document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang?"true":"false"));
+ $("#toolTitle").textContent=t.tool+" · "+DATA.toolTitle[lang];$("#toolDesc").textContent=DATA.toolDesc[lang];
+ $("#tipsTitle").textContent=t.tips;
+ $("#tips").innerHTML=DATA.tips[lang].map(x=>`<li>${x}</li>`).join("");
+ $("#notesTitle").textContent=t.notes;$("#notes").placeholder=t.notesPh;$("#privacy").textContent=t.privacy;
+ $("#hubLink").textContent=t.hub+" · ARA 3199";
+ const el=$("#tool");el.innerHTML="";(new Function("el","t","lang","NS",DATA.toolJs))(el,t,lang,NS);
+}
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem(NS+"lang",lang);render();});
+const notes=$("#notes");notes.value=localStorage.getItem(NS+"notes")||"";
+notes.addEventListener("input",()=>{localStorage.setItem(NS+"notes",notes.value);$("#saved").textContent=DATA.ui[lang].saved+" ✓";});
+render();
+</script>
+</body>
+</html>
